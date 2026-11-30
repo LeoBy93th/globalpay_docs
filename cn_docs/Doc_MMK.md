@@ -56,7 +56,7 @@
 | pay_notice_url | string | false | 支付成功通知 url                            |
 | user_id        | string | true | 系统用户ID                                |
 | user_ip        | string | true | 付款人 IP                                |
-|attach|string|false| 附加参数 json字符串 付款人信息（建议填写）{”name”:”姓名”} |
+|attach|string|true| 附加参数 json字符串 付款人信息（建议填写）{”name”:”姓名”} |
 | sign           | string | true  | 签名结果,签名方法在文档顶部                        |
 |timestamp|string|false| 下单时间戳 10位时间戳单位S                       
 
@@ -64,7 +64,7 @@
 
 | 名称           | 类型     | 必填  | 描述                           |
 |--------------|--------|-----|------------------------------|
-| name       | string | false  | 付款人姓名                        |
+| name       | string | true  | 付款人姓名                        |
 |account_no|string|false| 付款人账号                        |
 |account_type|string|false| 账号类型:BANK(银行帐号) |
 |bank_name|string|false| 银行名称                         |
