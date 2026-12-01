@@ -211,7 +211,7 @@ Order URL: https://{api_domain}/api/v1/payApi/CreatePayOutOrder
 | account_name   | string | true  | Recipient name                                                   |
 | bank_code      | string | true  | Recipient bank code. See Bank Codes                                        |
 | pay_notice_url | string | false | Pay-out success callback URL                                           |
-| attach         | string | false | Additional parameters {"email":"testabc@gmail.com","phone":"Phone number","bank_name":"Bank name"} |
+| attach         | string | true | Additional parameters {"email":"testabc@gmail.com"} |
 | user_ip        | string | true  | Recipient IP address                                              |
 | sign           | string | true  | Signature. See the signing instructions at the beginning of this document                                       |
 | timestamp      | string | false | Order timestamp as a 10-digit value in seconds                                      |
