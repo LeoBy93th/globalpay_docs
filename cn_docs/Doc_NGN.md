@@ -68,6 +68,7 @@
     | ------------- | ------ | ----- |--------------------------------------------------|
   | name          | string | true | 付款人姓名                                            |
   | phone         | string | true | 付款人手机号                                           |
+  | email         | string | true | 付款人邮箱                                  |
   | account_no    | string | false  | 付款账号                                             |
   | account_type  | string | false  | 账号类型:PHONE,BANK(银行帐号)                            |
   | bank_code     | string | false | 银行代码                                     |
@@ -226,7 +227,7 @@
   "pay_code": 1,
   "price": 10001,
   "pay_notice_url": "http://host/api/v1/mer/cbtest",
-  "attach": "",
+  "attach": "{\"email\":\"testabc@gmail.com\"}",
   "sign": "12f74d71fa929087af79b5083567c453",
   "user_ip": "87.200.59.100",
   "account_type": "BANK",
