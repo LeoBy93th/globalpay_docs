@@ -144,7 +144,7 @@ Push address: The `pay_notice_url` provided by the merchant during order placeme
 | <span style="color:red;">real_price</span>  | int  | true   | <span style="color:red;">Actual amount paid by the user, unit: Centavo.</span>                                                                                                             |
 | nti_time   | int  | false  | Notification initiation time.                                                                                                                     |
 | payer    | string | false  | JSON string, payer info: {"name":"Name", "account":"Account", "bank":"User Bank Code", "utr2":"Bank serial number", "email":"Email", "phone":"Phone", "identify_type":"Identity Type", "identify_num":"RFC, CURP"}. Also includes payer-related fields from `attach`. |
-| pay_info   | string | false  | Payment information JSON string. e.g., original pay-in/pay-out info, card number, name, bank, RFC, etc.                                                                                  |
+| pay_info   | string | false  | Payment information JSON string. e.g., original pay-in/pay-out info, card number, name, bank, TIN, etc.                                                                                  |
 | create_time | int  | true   | Creation time.                                                                                                                            |
 | sign     | string | true   | Signature result, see the top of the document for the signature method.                                                                                                |
 
