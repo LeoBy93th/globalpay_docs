@@ -57,7 +57,7 @@ Order address: https://{api_domain}/api/v1/payApi/CreatePayInOrder
 | pay_notice_url | string | false  | Notification URL for successful payment.                      |
 | user_id    | string | true   | System user ID.                                   |
 | user_ip    | string | true   | Payer IP address.                                  |
-| attach     | string | false   | Additional parameters in JSON string format: {"name":"Name"} (Recommended).     |
+| attach     | string | true   | Additional parameters in JSON string format: {"name":"Name"} (Recommended).     |
 | sign      | string | true   | Signature result, see the top of the document for the signature method.       |
 | timestamp   | string | false  | Order timestamp (10-digit timestamp in seconds).                  |
 
@@ -65,7 +65,7 @@ Order address: https://{api_domain}/api/v1/payApi/CreatePayInOrder
 
 | Name     | Type  | Required | Description                     |
 |---------------|--------|----------|-----------------------------------------------------|
-| name     | string | false  | Payer name.                     |
+| name     | string | true  | Payer name.                     |
 | account_no  | string | false  | Payer account number.                |
 | account_type | string | false  | Account type: BANK (Bank Account).         |
 | bank_name   | string | false  | Bank name.                     |

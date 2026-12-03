@@ -68,6 +68,7 @@ Order URL: https://{api_domain}/api/v1/payApi/CreatePayInOrder
     | ------------- | ------ | ----- |--------------------------------------------------|
   | name          | string | true | Payer name                                            |
   | phone         | string | true | Payer mobile phone number                                           |
+  | email         | string | true | Payer email                                          |
   | account_no    | string | false  | Payer account number                                             |
   | account_type  | string | false  | Account type: PHONE or BANK (bank account)                            |
   | bank_code     | string | false | Bank code                                     |
@@ -83,7 +84,7 @@ Order URL: https://{api_domain}/api/v1/payApi/CreatePayInOrder
   "pay_code": 0,
   "price": 10099,
   "pay_notice_url": "http://host/api/v1/mer/cbtest",
-  "attach": "{\"name\":\"Zhang San\",\"email\":\"zhangsan@example.com\",\"phone\":\"09123456789\",\"account_no\":\"1234567890\",\"account_type\":\"PHONE\",\"bank_code\":\"123456\",\"bank_name\":\"Bank of China\"}",
+  "attach": "{\"name\":\"Zhang San\",\"email\":\"zhangsan@example.com\",\"phone\":\"09123456789\",\"account_no\":\"1234567890\",\"account_type\":\"PHONE\",\"bank_code\":\"123456\",\"bank_name\":\"Bank of China\",\"email\":\"testabc@gmail.com\"}",
   "sign": "3d6dea05a7c08564911b9922e16455c2",
   "user_ip": "87.200.59.100",
   "success_url": "",
@@ -210,7 +211,7 @@ Order URL: https://{api_domain}/api/v1/payApi/CreatePayOutOrder
 | account_name   | string | true  | Recipient name                                                   |
 | bank_code      | string | true  | Recipient bank code. See Bank Codes                                        |
 | pay_notice_url | string | false | Pay-out success callback URL                                           |
-| attach         | string | false | Additional parameters {"email":"Email","phone":"Phone number","bank_name":"Bank name"} |
+| attach         | string | true | Additional parameters {"email":"testabc@gmail.com"} |
 | user_ip        | string | true  | Recipient IP address                                              |
 | sign           | string | true  | Signature. See the signing instructions at the beginning of this document                                       |
 | timestamp      | string | false | Order timestamp as a 10-digit value in seconds                                      |
@@ -226,7 +227,7 @@ Order URL: https://{api_domain}/api/v1/payApi/CreatePayOutOrder
   "pay_code": 1,
   "price": 10001,
   "pay_notice_url": "http://host/api/v1/mer/cbtest",
-  "attach": "",
+  "attach": "{\"email\":\"testabc@gmail.com\"}",
   "sign": "12f74d71fa929087af79b5083567c453",
   "user_ip": "87.200.59.100",
   "account_type": "BANK",

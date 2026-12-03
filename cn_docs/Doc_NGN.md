@@ -68,6 +68,7 @@
     | ------------- | ------ | ----- |--------------------------------------------------|
   | name          | string | true | 付款人姓名                                            |
   | phone         | string | true | 付款人手机号                                           |
+  | email         | string | true | 付款人邮箱                                  |
   | account_no    | string | false  | 付款账号                                             |
   | account_type  | string | false  | 账号类型:PHONE,BANK(银行帐号)                            |
   | bank_code     | string | false | 银行代码                                     |
@@ -210,7 +211,7 @@
 | account_name   | string | true  | 姓名                                                   |
 | bank_code      | string | true  | 收款银行代码 参照银行编码                                        |
 | pay_notice_url | string | false | 代付成功通知 url                                           |
-| attach         | string | false | 附加参数 {"email":"邮箱","phone":"手机号","bank_name":"银行名称"} |
+| attach         | string | true | 附加参数 {"email":"邮箱必填","phone":"手机号","bank_name":"银行名称"} |
 | user_ip        | string | true  | 收款用户 IP                                              |
 | sign           | string | true  | 签名结果,签名方法在文档顶部                                       |
 | timestamp      | string | false | 下单时间戳 10位时间戳单位S                                      |
@@ -226,7 +227,7 @@
   "pay_code": 1,
   "price": 10001,
   "pay_notice_url": "http://host/api/v1/mer/cbtest",
-  "attach": "",
+  "attach": "{\"email\":\"testabc@gmail.com\"}",
   "sign": "12f74d71fa929087af79b5083567c453",
   "user_ip": "87.200.59.100",
   "account_type": "BANK",
