@@ -583,7 +583,7 @@ Payment voucher available:
 | pay_method      | Philippines | PH_GCASH      | GCash             |
 | pay_method    | Philippines | PH_PAYMAYA    | PayMaya           |
 | pay_method       | Philippines | PH_QRPH    | QR            |
-
+| pay_method       | Philippines | PH_GOTYME    | Gotyme            |
 ---
 
 # 12. Bank Codes
