@@ -187,7 +187,7 @@ Order URL: `https://{api_domain}/api/v1/payApi/CreatePayOutOrder`
 | pay_code | int | true | Product code, please contact our operations team                                                                 |
 | price | int | true | Order amount, unit: centimos, integer. `1 Peruvian Sol = 100 centimos`                                           |
 | account_no | string | true | Recipient account number                                                                                         |
-| account_type | string | true | Account type `(CA,SA)` `"CA":"Checking account","SA":"Savings account"`                                          |
+| account_type | string | true | Account type `(CA,SA,WALLET)` `"CA":"Checking account","SA":"Savings account","WALLET":"WALLET"`                                          |
 | account_name | string | true | Recipient name                                                                                                   |
 | bank_code | string | true | Bank code                                                                                                        |
 | identify_type | string | true | ID types `(DNI,CE,RUC,PAS)` `"DNI":"National ID","CE":"Foreigner Resident Card","RUC":"Tax ID","PAS":"Passport"` |
