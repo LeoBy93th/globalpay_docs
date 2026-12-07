@@ -187,7 +187,7 @@
 | pay_code       | int    | true  | 产品编码,联系我方运营获取                                                          |
 | price          | int    | true  | 下单金额，单位：分（Centimos），整型。1 秘鲁索尔 = 100 分                                  |
 | account_no     | string | true  | 收款账号                                                                   |
-| account_type   | string | true  | 账号类型 (CA,SA) "CA":"活期账户","SA":"储蓄账户"                                   |
+| account_type   | string | true  | 账号类型 (CA,SA,WALLET) "CA":"活期账户","SA":"储蓄账户","WALLET":"钱包"                                   |
 | account_name   | string | true  | 姓名                                                                     |
 | bank_code      | string | true  | 银行编码                                                                   |
 | identify_type  | string | true  | 证件类型 （DNI,CE,RUC,PAS）"DNI":"身份证","CE":"外国居民证","RUC":"税务识别号","PAS":"护照" |
