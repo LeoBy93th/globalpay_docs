@@ -551,7 +551,7 @@
 | pay_method      | 菲律宾 | PH_GCASH   | GCash         |
 | pay_method    | 菲律宾 | PH_PAYMAYA | PayMaya       |
 | pay_method      | 菲律宾 | PH_QRPH    | QR            |
-
+| pay_method       | 菲律宾 | PH_GOTYME    | Gotyme            |
 
 # 12、银行编码
 
