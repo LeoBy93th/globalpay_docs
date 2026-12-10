@@ -206,7 +206,7 @@ Order URL: `https://{api_domain}/api/v1/payApi/CreatePayOutOrder`
 | account_name   | string | true  | Full name                                                                   |
 | bank_code      | string | true  | Payee bank / wallet code. Refer to the Pay-Out bank code list below.        |
 | pay_notice_url | string | false | Payout success notification URL                                             |
-| attach         | string | true  | Additional parameters: `{"email":"email address","phone":"phone number","pay_type":"payment method"}` |
+| attach         | string | true  | Additional parameters: `{"email":"email address","phone":"phone number","pay_type":"payment method","remark":"remark"}` |
 | user_ip        | string | false | Payee's IP address                                                          |
 | sign           | string | true  | Signature result. See signature method at the top of this document.         |
 | timestamp      | string | false | Order timestamp. 10-digit Unix timestamp in seconds (S).                    |
@@ -214,14 +214,15 @@ Order URL: `https://{api_domain}/api/v1/payApi/CreatePayOutOrder`
 - Pay-Out – `attach` Additional Parameter Field Description
 
 ```json
-{"email":"email address","phone":"phone number","pay_type":"payment method"}
+{"email":"email address","phone":"phone number","pay_type":"payment method","remark":"remark"}
 ```
 
 | Name     | Type   | Required | Description                                           |
 |----------|--------|------|----------------|
-| phone    | string | true | Payee's mobile number                                 |
-| email    | string | true | Email address                                         |
-| pay_type | string | true | Payment method. See the Pay-Out payment method list below. |
+| phone    | string | false | Payee's mobile number                                 |
+| email    | string | false | Email address                                         |
+| pay_type | string | false | Payment method. See the Pay-Out payment method list below. |
+| remark    | string | false | remark                                         |
 
 - Pay-Out – Request Parameter Example
 
