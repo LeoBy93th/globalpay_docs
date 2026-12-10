@@ -631,7 +631,7 @@
 | attach.bank_code        | MOCBC     | OCBC |
 | attach.bank_code        | BIGPAY    | BIGPAY Bank |
 | attach.bank_code        | BKK       | BANGKOK Bank |
-| attach.bank_code        | BMMB      | Bank Muamalate |
+| attach.bank_code        | BMMB      | Bank Muamalat |
 | attach.bank_code        | AM        | AmBank |
 | attach.bank_code        | GX        | GXbank |
 | attach.bank_code        | MBOA      | OF AMERICA Bank |
@@ -674,7 +674,7 @@
 | bank_code | MOCBC     | OCBC |
 | bank_code | BIGPAY    | BIGPAY Bank |
 | bank_code | BKK       | BANGKOK Bank |
-| bank_code | BMMB      | Bank Muamalate |
+| bank_code | BMMB      | Bank Muamalat |
 | bank_code | AM        | AmBank |
 | bank_code | GX        | GXbank |
 | bank_code | MBOA      | OF AMERICA Bank |
