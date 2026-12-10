@@ -221,7 +221,7 @@
 | account_name   | string | true  | 姓名                                                   |
 | bank_code      | string | true  | 收款银行代码 参照银行编码                                        |
 | pay_notice_url | string | false | 代付成功通知 url                                           |
-| attach         | string | false | 附加参数 {"email":"邮箱","phone":"手机号","bank_name":"银行名称"} |
+| attach         | string | false | 附加参数 {"email":"邮箱","phone":"手机号","bank_name":"银行名称","remark":"备注"} |
 | user_ip        | string | true  | 收款用户 IP                                              |
 | sign           | string | true  | 签名结果,签名方法在文档顶部                                       |
 | timestamp      | string | false | 下单时间戳 10位时间戳单位S                                      |
