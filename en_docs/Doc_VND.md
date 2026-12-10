@@ -223,7 +223,7 @@ Order address: https://{api_domain}/api/v1/payApi/CreatePayOutOrder
 | account_name   | string | true     | Recipient name                                                                                  |
 | bank_code      | string | true     | Receiving bank code, refer to bank code list                                                    |
 | pay_notice_url | string | false    | Payout success callback URL                                                                     |
-| attach         | string | false    | Additional parameters {"email":"Email","phone":"Phone number","bank_name":"Bank name"}          |
+| attach         | string | false    | Additional parameters {"email":"Email","phone":"Phone number","bank_name":"Bank name","remark":"payout remark"}          |
 | user_ip        | string | true     | Recipient user IP                                                                               |
 | sign           | string | true     | Signature result, signature method described at the top of this document                        |
 | timestamp      | string | false    | Order timestamp, 10-digit Unix timestamp in seconds                                             |
