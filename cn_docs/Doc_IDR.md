@@ -202,7 +202,7 @@
 | account_name   | string | true  | 姓名                                                   |
 | bank_code      | string | true  | 收款银行/钱包编码，见下方代付银行编码                                  |
 | pay_notice_url | string | false | 代付成功通知 url                                           |
-| attach         | string | true  | 附加参数  {"email":"邮箱","phone":"手机号","pay_type":"支付方式"} |
+| attach         | string | true  | 附加参数  {"email":"邮箱","phone":"手机号","pay_type":"支付方式","remark":"备注"} |
 | user_ip        | string | false | 收款用户 IP                                              |
 | sign           | string | true  | 签名结果,签名方法在文档顶部                                       |
 |timestamp|string| false | 下单时间戳 10位时间戳单位S                                      
@@ -210,14 +210,15 @@
 -  代付-attach 附加参数字段说明
 
 ``
-{"email":"邮箱","phone":"手机号","pay_type":"支付方式"}
+{"email":"邮箱","phone":"手机号","pay_type":"支付方式","remark":"备注"}
 ``
 
 | 名称       | 类型     | 必填   | 描述             |
 |----------|--------|------|----------------|
-| phone    | string    | true | 收款人手机号         |
-| email    | string    | true  | 邮箱地址           |
-| pay_type | string    | true  | 支付方式,见下方代付支付方式 |
+| phone    | string    | false | 收款人手机号         |
+| email    | string    | false  | 邮箱地址           |
+| pay_type | string    | false  | 支付方式,见下方代付支付方式 |
+| remark | string    | false  | 转账备注 |
 
 - 代付-请求参数示例
 
