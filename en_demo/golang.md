@@ -3,7 +3,7 @@
 Signature rules:
 
 1. Parse the request parameters from JSON.
-2. Exclude fields whose values are `nil`, empty string `""`, or whose key is `sign`.
+2. Exclude fields whose values are `nil`, empty string `""`, or whose key is `sign`. The example includes numeric zero in the signature. If a pay-in or payout order request omits `pay_code`, add `pay_code=0` to the signing parameters before calling the signing function.
 3. Sort parameters by key in ascending order, then concatenate them as `key1=value1&key2=value2`.
 4. Append `&key=merchant_secret` to the end.
 5. Apply MD5 to the signing string and output a 32-character lowercase signature.

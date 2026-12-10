@@ -8,7 +8,7 @@
 
 # 2、Md5 签名算法
 
-> 1、所有参数按键对数组(key1=value1)进行升序排序(参数值为空时不参与签名)
+> 1、排除 `sign` 字段以及值为 `null` 或空字符串 `""` 的参数，其余参数按字段名升序排列。下表中的数值 `0` 按 `字段名=0` 拼入待签名串。
 >
 > 2、按照 key1=value1&key2=value2 进行组合
 >
@@ -17,6 +17,16 @@
 > 3、sign=md5(上一步组装待签名字的符串) 签名结果 32 位小写
 >
 > 4、签名密钥,请在商户后台->基础信息 查看,或者询问我方客服
+
+| 接口场景 | 字段 | 零值签名规则 |
+| --- | --- | --- |
+| 代收、代付下单请求 | `pay_code` | 值为 `0` 或省略时，签名串均须包含 `pay_code=0`。 |
+| 查单响应（`QueryOrder`） | `success_time` | 值为 `0` 时参与验签。 |
+| 代付回调（含重试、补发） | `real_price` | 值为 `0` 时参与验签。回调未返回该字段时跳过。 |
+| 代收、代付下单响应 | `create_time` | 值为 `0` 时参与验签。 |
+| 查单响应（`QueryOrder`） | `trade_no`、`create_time` | 任一字段为 `0` 时，该字段参与验签。 |
+| 代收、代付回调 | `trade_no`、`nti_time`、`create_time` | 任一字段为 `0` 时，该字段参与验签。 |
+| 代收回调 | `real_price` | 值为 `0` 时参与验签。 |
 
 # 3、注意事项 
 ## 3.1 接口相关
@@ -46,7 +56,7 @@
 | -------------- | ------ |-------|------------------------------------------------------------------------------------|
 | trade_no       | int    | true  | 商户号                                                                                |
 | app_id         | int    | true  | 商户 appId                                                                           |
-| pay_code       | int    | true  | 产品编码,联系我方运营获取                                                                      |
+| pay_code       | int    | true  | 产品编码,联系我方运营获取。省略或传 0 时，签名须包含 `pay_code=0`。 |
 | pay_method     | string    | true  | 支付方式   参照支付方式字典                                                                    |
 | price          | int    | true  | 下单金额,单位:分 ,整数                                                                      |
 | order_no       | string | true  | 商户订单号                                                                              |
@@ -191,7 +201,7 @@
 | trade_no       | int    | true  | 商户号                 |
 | order_no       | string | true  | 商户订单号               |
 | app_id         | int    | true  | 商户 appId            |
-| pay_code       | int    | true  | 产品编码,联系我方运营获取       |
+| pay_code       | int    | true  | 产品编码,联系我方运营获取。省略或传 0 时，签名须包含 `pay_code=0`。 |
 | price          | int    | true  | 下单金额,单位:分 ,整数       |
 | account_no     | string | true  | 出款账号                |
 | account_name   | string | true  | 姓名                  |
@@ -334,7 +344,7 @@
 | dis_order_no | string | true  | 平台订单号                               |
 | order_price        | int    | true  | 订单金额,单位:分                         |
 | fee          | int    | false | 订单手续费 ,单位:分                      |
-| <span style="color:red;">real_price</span>   | int    | false | <span style="color:red;">真实代付出款金额 (代付成功时才有) 如需使用real_price字段，请与工作人员联系配置</span>                                                                                       |
+| <span style="color:red;">real_price</span>   | int    | false | <span style="color:red;">真实代付出款金额</span>。可联系工作人员开启 `disburse_real_price=1`。开启后，未成功时返回并签入 `real_price=0`。未开启时省略该字段。 |
 | status       | int    | true  | 订单状态, <span style="color:red;">2.代付成功</span>, 3.代付失败, 7.驳回 9.冲正 |
 | pay_info  | string    | false | 付款信息                          |
 | remark       | string | false | 失败原因                                 |
@@ -400,7 +410,7 @@
 | trade_no     | int    | true  | 商户号                                                                |
 | <span style="color:red;">real_price</span>   | int    | true  | <span style="color:red;">真实付款金额 ,单位:分</span>                                                 |
 | status       | int    | true  | 订单状态:1.未支付, <span style="color:red;">2.成功</span>, 3.失败 , 7.驳回 9.冲正  10:处理中                                    |
-| success_time | int    | true  | 成功时间戳                                                            |
+| success_time | int    | true  | 成功时间戳。订单未成功或缺少完成时间时返回 `0`，该值参与签名。 |
 | order_no     | string | true  | 商户订单号                                                            |
 | dis_order_no | string | true  | 平台订单号                                                            |
 | remark       | string | true  | 代付失败原因                                                          |
@@ -588,5 +598,5 @@
 
 # 13、文档更新时间
 ```
-2026-11-17 20:51:12
+2026-12-10 17:29:57
 ```

@@ -12,7 +12,7 @@
 
 # 2. MD5 Signature Algorithm
 
-> 1. Sort all parameters by key in ascending order, using the format `key1=value1`. Exclude parameters with empty values from the signature.
+> 1. Exclude the `sign` field and parameters whose value is `null` or the empty string `""`. Sort the remaining parameters by name in ascending order. For the fields listed below, include numeric zero as `field=0` in the signing string.
 >
 > 2. Join the parameters as `key1=value1&key2=value2`.
 >
@@ -21,6 +21,16 @@
 > 4. Calculate `sign=md5(the string assembled in the previous step)`. The result must be a 32-character lowercase hexadecimal string.
 >
 > 5. Find your signature key under Basic Information in the merchant dashboard, or contact our customer service team.
+
+| API context | Field | How to sign or verify zero |
+| --- | --- | --- |
+| Pay-in and payout order requests | `pay_code` | Include `pay_code=0` when signing if the value is zero or the request omits the field. |
+| Order query response (`QueryOrder`) | `success_time` | Include the field when verifying if its value is `0`. |
+| Payout callbacks, including retries and resends | `real_price` | Include the field when verifying if its value is `0`. Skip it if the callback omits it. |
+| Pay-in and payout order responses | `create_time` | Include the field when verifying if its value is `0`. |
+| Order query response (`QueryOrder`) | `trade_no`, `create_time` | Include each field whose value is `0` when verifying. |
+| Pay-in and payout callbacks | `trade_no`, `nti_time`, `create_time` | Include each field whose value is `0` when verifying. |
+| Pay-in callbacks | `real_price` | Include the field when verifying if its value is `0`. |
 
 # 3. Important Notes
 
@@ -54,7 +64,7 @@ Endpoint: https://{api_domain}/api/v1/payApi/CreatePayInOrder
 |------|------|----------|-------------|
 | trade_no | int | true | Merchant ID |
 | app_id | int | true | Merchant appId |
-| pay_code | int | true | Product code; obtain it from our operations team |
+| pay_code | int | true | Product code; obtain it from our operations team. If omitted or zero, include `pay_code=0` when signing. |
 | pay_method | string | true | Payment method. Use the fixed value `UZS-payment` (Uzbekistan Payment); see the payment method dictionary |
 | price | int | true | Order amount as an integer in tiyin. 1 som (UZS) = 100 tiyin |
 | order_no | string | true | Merchant order number |
@@ -190,7 +200,7 @@ Endpoint: https://{api_domain}/api/v1/payApi/CreatePayOutOrder
 | trade_no | int | true | Merchant ID |
 | order_no | string | true | Merchant order number |
 | app_id | int | true | Merchant appId |
-| pay_code | int | true | Product code; obtain it from our operations team |
+| pay_code | int | true | Product code; obtain it from our operations team. If omitted or zero, include `pay_code=0` when signing. |
 | price | int | true | Order amount as an integer in tiyin. 1 som (UZS) = 100 tiyin |
 | account_no | string | true | Recipient's Uzbekistan bank account number. Provide the actual, complete account number |
 | account_type | string | true | Account type: `BANK` |
@@ -346,7 +356,7 @@ Notifications are sent to the `pay_notice_url` provided by the merchant when pla
 | dis_order_no | string | true | Platform order number |
 | order_price | int | true | Order amount in tiyin |
 | fee | int | false | Order fee in tiyin |
-| <span style="color:red;">real_price</span> | int | false | <span style="color:red;">Actual payout amount in tiyin (only available when the payout succeeds). To use the real_price field, please contact our staff to configure it.</span> |
+| <span style="color:red;">real_price</span> | int | false | <span style="color:red;">Actual payout amount in tiyin</span>. Contact support to enable `disburse_real_price=1`. When enabled, the callback sends and signs `real_price=0` if the payout has not succeeded. When disabled, the callback omits the field. |
 | status | int | true | Order status: <span style="color:red;">2. Payout successful</span>, 3. Payout failed, 7. Rejected, 9. Reversed |
 | pay_info | string | false | Payment information |
 | remark | string | false | Failure reason |
@@ -412,7 +422,7 @@ Endpoint: https://{api_domain}/api/v1/payApi/QueryOrder
 | trade_no | int | true | Merchant ID |
 | <span style="color:red;">real_price</span> | int | true | <span style="color:red;">Actual payment amount in tiyin</span> |
 | status | int | true | Order status: 1. Unpaid, <span style="color:red;">2. Success</span>, 3. Failure, 7. Rejected, 9. Reversed, 10. Processing |
-| success_time | int | true | Success timestamp |
+| success_time | int | true | Success timestamp. If the order has not succeeded or has no recorded completion time, the signed value is `0`. |
 | order_no | string | true | Merchant order number |
 | dis_order_no | string | true | Platform order number |
 | remark | string | true | Reason for payout failure |
@@ -559,5 +569,5 @@ Success:
 # 13. Document Update Time
 
 ```
-2026-11-17 20:51:12
+2026-12-10 17:29:57
 ```

@@ -8,7 +8,7 @@
 
 # 2. Md5 Signature Algorithm
 
-> 1. Sort all parameters in ascending order as key-value pairs (key1=value1) (empty parameter values are not included in the signature).
+> 1. Exclude the `sign` field and parameters whose value is `null` or the empty string `""`. Sort the remaining parameters by name in ascending order. For the fields listed below, include numeric zero as `field=0` in the signing string.
 >
 > 2. Combine them in the format key1=value1&key2=value2.
 >
@@ -17,6 +17,16 @@
 > 4. sign=md5(the string assembled in the previous step). The signature result is a 32-bit lowercase string.
 >
 > 5. The signature key can be found in the Merchant Backend -> Basic Information, or by inquiring with our customer service.
+
+| API context | Field | How to sign or verify zero |
+| --- | --- | --- |
+| Pay-in and payout order requests | `pay_code` | Include `pay_code=0` when signing if the value is zero or the request omits the field. |
+| Order query response (`QueryOrder`) | `success_time` | Include the field when verifying if its value is `0`. |
+| Payout callbacks, including retries and resends | `real_price` | Include the field when verifying if its value is `0`. Skip it if the callback omits it. |
+| Pay-in and payout order responses | `create_time` | Include the field when verifying if its value is `0`. |
+| Order query response (`QueryOrder`) | `trade_no`, `create_time` | Include each field whose value is `0` when verifying. |
+| Pay-in and payout callbacks | `trade_no`, `nti_time`, `create_time` | Include each field whose value is `0` when verifying. |
+| Pay-in callbacks | `real_price` | Include the field when verifying if its value is `0`. |
 
 # 3. Precautions
 
@@ -48,7 +58,7 @@ Order address: https://{api_domain}/api/v1/payApi/CreatePayInOrder
 |----------------|--------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | trade_no    | int  | true   | Merchant ID                                                                                                              |
 | app_id     | int  | true   | Merchant appId                                                                                                            |
-| pay_code    | int  | true   | Product code, obtained from our operations.                                                                                              |
+| pay_code    | int  | true   | Product code, obtained from our operations. If omitted or zero, include `pay_code=0` when signing. |
 | pay_method   | string | true   | Payment method, refer to the Payment Method Dictionary.                                                                                        |
 | price     | int  | true   | Order amount, unit: Centavoss, integer. 1 BRL = 100 Centavos.                                                                                        |
 | order_no    | string | true   | Merchant order number.                                                                                                        |
@@ -190,7 +200,7 @@ Order address: https://{api_domain}/api/v1/payApi/CreatePayOutOrder
 | trade_no    | int  | true   | Merchant ID.                                                                        |
 | order_no    | string | true   | Merchant order number.                                                              |
 | app_id     | int  | true   | Merchant appId.                                                                     |
-| pay_code    | int  | true   | Product code, obtained from our operations.                                         |
+| pay_code    | int  | true   | Product code, obtained from our operations. If omitted or zero, include `pay_code=0` when signing. |
 | price     | int  | true   | Order amount, unit: Centavoss, integer. 1 BRL = 100 Centavos.                       |
 | account_no   | string | true   | Receiving account number.                                                           |
 | account_type  | string | true   | Account type: CPF, CNPJ, EMAIL, PHONE,EVP(Brazilian Payment Service Provider Identification Code).                                        |
@@ -339,7 +349,7 @@ Push address: The `pay_notice_url` provided by the merchant during order placeme
 | dis_order_no | string | true   | Platform order number.                          |
 | order_price | int  | true   | Order amount, unit: Centavos.                        |
 | fee     | int  | false  | Order fee, unit: Centavos.                          |
-| <span style="color:red;">real_price</span>   | int    | false | <span style="color:red;">Actual payout amount (only available when the payout succeeds). To use the real_price field, please contact our staff to configure it.</span>                                                                                       |
+| <span style="color:red;">real_price</span>   | int    | false | <span style="color:red;">Actual payout amount</span>. Contact support to enable `disburse_real_price=1`. When enabled, the callback sends and signs `real_price=0` if the payout has not succeeded. When disabled, the callback omits the field. |
 | status    | int  | true   | Order status: <span style="color:red;">2. Success</span>, 3. Failure, 7. Rejected, 9. Reversal.      |
 | pay_info   | string | false  | Payment information.    {"utr2":"*****"}                       |
 | remark    | string | false  | Failure reason.                              |
@@ -403,7 +413,7 @@ Query address: https://{api_domain}/api/v1/payApi/QueryOrder
 | trade_no   | int  | true   | Merchant ID.                                                                                                 |
 | <span style="color:red;">real_price</span>  | int  | true   | <span style="color:red;">Actual amount paid, unit: Centavoss.</span>                                                                                       |
 | status    | int  | true   | Order status: 1. Unpaid, <span style="color:red;">2. Success</span>, 3. Failure, 7. Rejected, 9. Reversal, 10. Processing.                                                          |
-| success_time | int  | true   | Success timestamp.                                                                                              |
+| success_time | int  | true   | Success timestamp. If the order has not succeeded or has no recorded completion time, the signed value is `0`. |
 | order_no   | string | true   | Merchant order number.                                                                                            |
 | dis_order_no | string | true   | Platform order number.                                                                                            |
 | remark    | string | true   | Reason for pay-out failure.                                                                                         |
@@ -603,5 +613,5 @@ Address: https://{api_domain}/api/v1/payApi/QueryCertificate
 ---
 # 13. Document Update Time
 ```
-2026-11-17 20:51:12
+2026-12-10 17:29:57
 ```

@@ -8,7 +8,7 @@
 
 # 2. MD5 Signature Algorithm
 
-> 1. Sort all parameters in ascending order as key-value pairs (`key1=value1`). Parameters with empty values do not participate in the signature.
+> 1. Exclude the `sign` field and parameters whose value is `null` or the empty string `""`. Sort the remaining parameters by name in ascending order. For the fields listed below, include numeric zero as `field=0` in the signing string.
 >
 > 2. Concatenate them in the format `key1=value1&key2=value2`.
 >
@@ -17,6 +17,16 @@
 > 4. `sign=md5(the string assembled in the previous step)`. The signature result is a 32-character lowercase string.
 >
 > 5. The signature key can be found in the merchant backend under Basic Information, or by contacting our customer service.
+
+| API context | Field | How to sign or verify zero |
+| --- | --- | --- |
+| Pay-in and payout order requests | `pay_code` | Include `pay_code=0` when signing if the value is zero or the request omits the field. |
+| Order query response (`QueryOrder`) | `success_time` | Include the field when verifying if its value is `0`. |
+| Payout callbacks, including retries and resends | `real_price` | Include the field when verifying if its value is `0`. Skip it if the callback omits it. |
+| Pay-in and payout order responses | `create_time` | Include the field when verifying if its value is `0`. |
+| Order query response (`QueryOrder`) | `trade_no`, `create_time` | Include each field whose value is `0` when verifying. |
+| Pay-in and payout callbacks | `trade_no`, `nti_time`, `create_time` | Include each field whose value is `0` when verifying. |
+| Pay-in callbacks | `real_price` | Include the field when verifying if its value is `0`. |
 
 # 3. Notes
 
@@ -47,7 +57,7 @@ Order URL: `https://{api_domain}/api/v1/payApi/CreatePayInOrder`
 |----------------|------|-----|---------------------------------------------------------------------------------------------------------|
 | trade_no | int | true | Merchant ID |
 | app_id | int | true | Merchant `appId` |
-| pay_code | int | true | Product code, please contact our operations team |
+| pay_code | int | true | Product code, please contact our operations team. If omitted or zero, include `pay_code=0` when signing. |
 | pay_method | string | true | Payment method, see the payment methods below |
 | price | int | true | Order amount, unit: centimos, integer. `1 Peruvian Sol = 100 centimos` |
 | order_no | string | true | Merchant order number |
@@ -184,7 +194,7 @@ Order URL: `https://{api_domain}/api/v1/payApi/CreatePayOutOrder`
 | trade_no | int | true | Merchant ID                                                                                                      |
 | order_no | string | true | Merchant order number                                                                                            |
 | app_id | int | true | Merchant `appId`                                                                                                 |
-| pay_code | int | true | Product code, please contact our operations team                                                                 |
+| pay_code | int | true | Product code, please contact our operations team. If omitted or zero, include `pay_code=0` when signing. |
 | price | int | true | Order amount, unit: centimos, integer. `1 Peruvian Sol = 100 centimos`                                           |
 | account_no | string | true | Recipient account number                                                                                         |
 | account_type | string | true | Account type `(CA,SA,WALLET)` `"CA":"Checking account","SA":"Savings account","WALLET":"WALLET"`                                          |
@@ -346,7 +356,7 @@ Push URL: the `pay_notice_url` submitted by the merchant when creating the order
 | dis_order_no | string | true | Platform order number |
 | order_price | int | true | Order amount, unit: centimos |
 | fee | int | false | Order fee, unit: centimos |
-| <span style="color:red;">real_price</span>   | int    | false | <span style="color:red;">Actual payout amount (only available when the payout succeeds). To use the real_price field, please contact our staff to configure it.</span>                                                                                       |
+| <span style="color:red;">real_price</span>   | int    | false | <span style="color:red;">Actual payout amount</span>. Contact support to enable `disburse_real_price=1`. When enabled, the callback sends and signs `real_price=0` if the payout has not succeeded. When disabled, the callback omits the field. |
 | status | int | true | Order status: <span style="color:red;">`2` pay-out success</span>, `3` pay-out failed, `7` rejected, `9` reversed |
 | pay_info | string | false | Payment information JSON string, for example: native payment info, card number, name, bank, `utr2`, etc. |
 | remark | string | false | Failure reason |
@@ -410,7 +420,7 @@ Query URL: `https://{api_domain}/api/v1/payApi/QueryOrder`
 | trade_no | int | true | Merchant ID |
 | <span style="color:red;">real_price</span> | int | true | <span style="color:red;">Actual amount paid, unit: centimos</span> |
 | status | int | true | Order status: `1` unpaid, <span style="color:red;">`2` success</span>, `3` failed, `7` rejected, `9` reversed, `10` processing |
-| success_time | int | true | Success timestamp |
+| success_time | int | true | Success timestamp. If the order has not succeeded or has no recorded completion time, the signed value is `0`. |
 | order_no | string | true | Merchant order number |
 | dis_order_no | string | true | Platform order number |
 | remark | string | true | Pay-out failure reason |
@@ -655,5 +665,5 @@ Payment voucher available:
 
 # 15. Document Update Time
 ```
-2026-11-17 20:51:12
+2026-12-10 17:29:57
 ```
