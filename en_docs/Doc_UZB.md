@@ -24,13 +24,12 @@
 
 | API context | Field | How to sign or verify zero |
 | --- | --- | --- |
-| Pay-in and payout order requests | `pay_code` | Include `pay_code=0` when signing if the value is zero or the request omits the field. |
-| Order query response (`QueryOrder`) | `success_time` | Include the field when verifying if its value is `0`. |
-| Payout callbacks, including retries and resends | `real_price` | Include the field when verifying if its value is `0`. Skip it if the callback omits it. |
-| Pay-in and payout order responses | `create_time` | Include the field when verifying if its value is `0`. |
-| Order query response (`QueryOrder`) | `trade_no`, `create_time` | Include each field whose value is `0` when verifying. |
-| Pay-in and payout callbacks | `trade_no`, `nti_time`, `create_time` | Include each field whose value is `0` when verifying. |
-| Pay-in callbacks | `real_price` | Include the field when verifying if its value is `0`. |
+| Pay-in and payout order requests | `pay_code` | <span style="color:red;">Signed even when zero</span>. If omitted, include `pay_code=0` when signing. |
+| Order query response (`QueryOrder`) | `success_time`, `trade_no`, `create_time` | <span style="color:red;">Signed even when zero</span>. |
+| Payout callbacks, including retries and resends | `real_price` | <span style="color:red;">Signed even when zero</span>. Skip this field if the callback omits it. |
+| Pay-in and payout order responses | `create_time` | <span style="color:red;">Signed even when zero</span>. |
+| Pay-in and payout callbacks | `trade_no`, `nti_time`, `create_time` | <span style="color:red;">Signed even when zero</span>. |
+| Pay-in callbacks | `real_price` | <span style="color:red;">Signed even when zero</span>. |
 
 # 3. Important Notes
 
@@ -64,7 +63,7 @@ Endpoint: https://{api_domain}/api/v1/payApi/CreatePayInOrder
 |------|------|----------|-------------|
 | trade_no | int | true | Merchant ID |
 | app_id | int | true | Merchant appId |
-| pay_code | int | true | Product code; obtain it from our operations team. If omitted or zero, include `pay_code=0` when signing. |
+| pay_code <span style="color:red;">Signed even when zero</span> | int | true | Product code; obtain it from our operations team. If omitted or zero, include `pay_code=0` when signing. |
 | pay_method | string | true | Payment method. Use the fixed value `UZS-payment` (Uzbekistan Payment); see the payment method dictionary |
 | price | int | true | Order amount as an integer in tiyin. 1 som (UZS) = 100 tiyin |
 | order_no | string | true | Merchant order number |
@@ -114,7 +113,7 @@ Endpoint: https://{api_domain}/api/v1/payApi/CreatePayInOrder
 | qr_code | string | false | QR code string |
 | order_no | string | true | Merchant order number |
 | dis_order_no | string | true | Platform order number |
-| create_time | int | true | Creation time |
+| create_time <span style="color:red;">Signed even when zero</span> | int | true | Creation time |
 | pay_info | string | false | Payment information as a JSON string, for example: `{"pay_raw":"Raw payment data that the merchant can convert into a QR code"}` |
 | sign | string | true | Signature; see Section 2 for the signature algorithm |
 
@@ -152,16 +151,16 @@ Notifications are sent to the `pay_notice_url` provided by the merchant when pla
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| trade_no | int | true | Merchant ID |
+| trade_no <span style="color:red;">Signed even when zero</span> | int | true | Merchant ID |
 | status | int | true | Order status: <span style="color:red;">2. Success</span>, 3. Failure |
 | order_no | string | true | Merchant order number |
 | dis_order_no | string | true | Platform order number |
 | order_price | int | true | Order amount in tiyin |
-| <span style="color:red;">real_price</span> | int | true | <span style="color:red;">Amount actually paid by the user, in tiyin</span> |
-| nti_time | int | false | Notification initiation time |
+| <span style="color:red;">real_price</span> <span style="color:red;">Signed even when zero</span> | int | true | <span style="color:red;">Amount actually paid by the user, in tiyin</span> |
+| nti_time <span style="color:red;">Signed even when zero</span> | int | false | Notification initiation time |
 | payer | string | false | Payer information as a JSON string: `{"name":"Name","account":"Account number","bank":"UZSBANK","utr2":"Bank transaction reference","email":"Email address","phone":"Mobile number","identify_type":"ID type","identify_num":"ID number"}`. In addition to these example fields, this parameter includes payer-related fields supplied by the merchant in `attach` |
 | pay_info | string | false | Payment information as a JSON string, such as raw pay-in or payout data, card number, name, and bank |
-| create_time | int | true | Creation time |
+| create_time <span style="color:red;">Signed even when zero</span> | int | true | Creation time |
 | sign | string | true | Signature; see Section 2 for the signature algorithm |
 
 - Pay-in Callback Request Example
@@ -200,7 +199,7 @@ Endpoint: https://{api_domain}/api/v1/payApi/CreatePayOutOrder
 | trade_no | int | true | Merchant ID |
 | order_no | string | true | Merchant order number |
 | app_id | int | true | Merchant appId |
-| pay_code | int | true | Product code; obtain it from our operations team. If omitted or zero, include `pay_code=0` when signing. |
+| pay_code <span style="color:red;">Signed even when zero</span> | int | true | Product code; obtain it from our operations team. If omitted or zero, include `pay_code=0` when signing. |
 | price | int | true | Order amount as an integer in tiyin. 1 som (UZS) = 100 tiyin |
 | account_no | string | true | Recipient's Uzbekistan bank account number. Provide the actual, complete account number |
 | account_type | string | true | Account type: `BANK` |
@@ -252,7 +251,7 @@ Endpoint: https://{api_domain}/api/v1/payApi/CreatePayOutOrder
 | dis_order_no | string | true | Platform order number |
 | order_no | string | true | Merchant order number |
 | status | int | true | Order status: 2. Payout successful, 3. Payout failed, 7. Rejected, 9. Reversed, 10. Processing |
-| create_time | int | true | Creation time |
+| create_time <span style="color:red;">Signed even when zero</span> | int | true | Creation time |
 | sign | string | true | Signature; see Section 2 for the signature algorithm |
 
 - Payout Order Response Examples
@@ -351,18 +350,18 @@ Notifications are sent to the `pay_notice_url` provided by the merchant when pla
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| trade_no | int | true | Merchant ID |
+| trade_no <span style="color:red;">Signed even when zero</span> | int | true | Merchant ID |
 | order_no | string | true | Merchant order number |
 | dis_order_no | string | true | Platform order number |
 | order_price | int | true | Order amount in tiyin |
 | fee | int | false | Order fee in tiyin |
-| <span style="color:red;">real_price</span> | int | false | <span style="color:red;">Actual payout amount in tiyin</span>. Contact support to enable `disburse_real_price=1`. When enabled, the callback sends and signs `real_price=0` if the payout has not succeeded. When disabled, the callback omits the field. |
+| <span style="color:red;">real_price</span> <span style="color:red;">Signed even when zero</span> | int | false | <span style="color:red;">Actual payout amount in tiyin</span>. Contact support to enable `disburse_real_price=1`. When enabled, the callback sends and signs `real_price=0` if the payout has not succeeded. When disabled, the callback omits the field. |
 | status | int | true | Order status: <span style="color:red;">2. Payout successful</span>, 3. Payout failed, 7. Rejected, 9. Reversed |
 | pay_info | string | false | Payment information |
 | remark | string | false | Failure reason |
-| create_time | int | true | Creation time |
+| create_time <span style="color:red;">Signed even when zero</span> | int | true | Creation time |
 | sign | string | true | Signature; see Section 2 for the signature algorithm |
-| nti_time | int | true | Notification initiation time |
+| nti_time <span style="color:red;">Signed even when zero</span> | int | true | Notification initiation time |
 
 - Payout Callback Request Example
 
@@ -419,15 +418,15 @@ Endpoint: https://{api_domain}/api/v1/payApi/QueryOrder
 |------|------|----------|-------------|
 | code | int | true | 200: query successful; other values: query failed |
 | msg | string | true | Query failure reason |
-| trade_no | int | true | Merchant ID |
+| trade_no <span style="color:red;">Signed even when zero</span> | int | true | Merchant ID |
 | <span style="color:red;">real_price</span> | int | true | <span style="color:red;">Actual payment amount in tiyin</span> |
 | status | int | true | Order status: 1. Unpaid, <span style="color:red;">2. Success</span>, 3. Failure, 7. Rejected, 9. Reversed, 10. Processing |
-| success_time | int | true | Success timestamp. If the order has not succeeded or has no recorded completion time, the signed value is `0`. |
+| success_time <span style="color:red;">Signed even when zero</span> | int | true | Success timestamp. If the order has not succeeded or has no recorded completion time, the signed value is `0`. |
 | order_no | string | true | Merchant order number |
 | dis_order_no | string | true | Platform order number |
 | remark | string | true | Reason for payout failure |
 | fee | int | false | Order fee in tiyin |
-| create_time | int | true | Creation time |
+| create_time <span style="color:red;">Signed even when zero</span> | int | true | Creation time |
 | payer | string | false | Payer information as a JSON string: `{"account_name":"Name","account_type":"Account type: BANK","account_no":"Account number","bank_code":"UZSBANK"}` |
 | pay_info | string | false | Payment information as a JSON string, such as raw pay-in or payout data, card number, name, and bank. 25-10-28 |
 | sign | string | true | Signature; see Section 2 for the signature algorithm |

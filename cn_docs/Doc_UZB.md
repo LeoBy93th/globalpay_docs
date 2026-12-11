@@ -24,13 +24,12 @@
 
 | 接口场景 | 字段 | 零值签名规则 |
 | --- | --- | --- |
-| 代收、代付下单请求 | `pay_code` | 值为 `0` 或省略时，签名串均须包含 `pay_code=0`。 |
-| 查单响应（`QueryOrder`） | `success_time` | 值为 `0` 时参与验签。 |
-| 代付回调（含重试、补发） | `real_price` | 值为 `0` 时参与验签。回调未返回该字段时跳过。 |
-| 代收、代付下单响应 | `create_time` | 值为 `0` 时参与验签。 |
-| 查单响应（`QueryOrder`） | `trade_no`、`create_time` | 任一字段为 `0` 时，该字段参与验签。 |
-| 代收、代付回调 | `trade_no`、`nti_time`、`create_time` | 任一字段为 `0` 时，该字段参与验签。 |
-| 代收回调 | `real_price` | 值为 `0` 时参与验签。 |
+| 代收、代付下单请求 | `pay_code` | <span style="color:red;">为0也参与签名</span>。省略时，签名串须包含 `pay_code=0`。 |
+| 查单响应（`QueryOrder`） | `success_time`、`trade_no`、`create_time` | <span style="color:red;">为0也参与签名</span>。 |
+| 代付回调（含重试、补发） | `real_price` | <span style="color:red;">为0也参与签名</span>。回调未返回该字段时跳过。 |
+| 代收、代付下单响应 | `create_time` | <span style="color:red;">为0也参与签名</span>。 |
+| 代收、代付回调 | `trade_no`、`nti_time`、`create_time` | <span style="color:red;">为0也参与签名</span>。 |
+| 代收回调 | `real_price` | <span style="color:red;">为0也参与签名</span>。 |
 
 # 3、注意事项
 
@@ -61,7 +60,7 @@
 |----------------|------|-----|------------------------------------------------|
 | trade_no       | int    | true  | 商户号                                            |
 | app_id         | int    | true  | 商户 appId                                       |
-| pay_code       | int    | true  | 产品编码,联系我方运营获取。省略或传 0 时，签名须包含 `pay_code=0`。 |
+| pay_code <span style="color:red;">为0也参与签名</span>       | int    | true  | 产品编码,联系我方运营获取。省略或传 0 时，签名须包含 `pay_code=0`。 |
 | pay_method     | string    | true  | 支付方式，固定填写 UZS-payment（乌兹别克斯坦支付），参照支付方式字典                                |
 | price          | int    | true  | 下单金额，单位：提因（Tiyin），整型。1 苏姆（UZS） = 100 提因                  |
 | order_no       | string | true  | 商户订单号                                          |
@@ -112,7 +111,7 @@
 | qr_code      | string | false | 二维码字符串                                        |
 | order_no     | string | true | 商户订单号                                             |
 | dis_order_no | string | true | 平台订单号                                             |
-| create_time  | int    | true | 创建时间                                              |
+| create_time <span style="color:red;">为0也参与签名</span>  | int    | true | 创建时间                                              |
 | pay_info  | string    | false | 付款信息 json字符串 例如：{"pay_raw":"支付原生信息，商户可以自行转换成二维码"} |
 | sign         | string | true | 签名结果,签名方法在文档顶部                                    |
 
@@ -150,16 +149,16 @@
 
 | 名称         | 类型   | 必填  | 描述                                                                                                     |
 |------------|------|-----|--------------------------------------------------------------------------------------------------------|
-| trade_no     | int    | true  | 商户号                                                                                                    |
+| trade_no <span style="color:red;">为0也参与签名</span>     | int    | true  | 商户号                                                                                                    |
 | status       | int    | true  | 订单状态, <span style="color:red;">2.成功</span>, 3.失败                                                                                       |
 | order_no     | string | true  | 商户订单号                                                                                                  |
 | dis_order_no | string | true  | 平台订单号                                                                                                  |
 | order_price  | int    | true  | 订单金额,单位:提因（Tiyin）                                                                                              |
-| <span style="color:red;">real_price</span>   | int    | true  | <span style="color:red;">用户真实付款金额 ,单位:提因（Tiyin）</span>                                                                                         |
-| nti_time     | int    | false | 发起通知时间                                                                                                 |
+| <span style="color:red;">real_price</span> <span style="color:red;">为0也参与签名</span>   | int    | true  | <span style="color:red;">用户真实付款金额 ,单位:提因（Tiyin）</span>                                                                                         |
+| nti_time <span style="color:red;">为0也参与签名</span>     | int    | false | 发起通知时间                                                                                                 |
 | payer        | string | false | JSON 字符串,付款人信息{"name":"姓名","account":"账号","bank":"UZSBANK","utr2":"银行流水号","email":"邮箱","phone":"手机号","identify_type":"证件类型","identify_num":"证件号码"}，除示例字段外，当前参数会整合商户传递的attach里付款人信息相关字段|
 | pay_info  | string    | false | 付款信息 json字符串 例如：收、付款原生信息、卡号、名字、银行等 |
-| create_time  | int    | true  | 创建时间                                                                                                   |
+| create_time <span style="color:red;">为0也参与签名</span>  | int    | true  | 创建时间                                                                                                   |
 | sign         | string | true  | 签名结果,签名方法在文档顶部                                                                                         |
 
 -  代收回调-请求参数示例
@@ -195,7 +194,7 @@
 | trade_no       | int    | true  | 商户号                                                        |
 | order_no       | string | true  | 商户订单号                                                    |
 | app_id         | int    | true  | 商户 appId                                                    |
-| pay_code       | int    | true  | 产品编码,联系我方运营获取。省略或传 0 时，签名须包含 `pay_code=0`。 |
+| pay_code <span style="color:red;">为0也参与签名</span>       | int    | true  | 产品编码,联系我方运营获取。省略或传 0 时，签名须包含 `pay_code=0`。 |
 | price          | int    | true  | 下单金额，单位：提因（Tiyin），整型。1 苏姆（UZS） = 100 提因 |
 | account_no     | string | true  | 收款人的乌兹别克斯坦银行账号，填写实际完整账号                |
 | account_type   | string | true  | 账号类型:BANK                                                 |
@@ -247,7 +246,7 @@
 | dis_order_no | string | true | 平台订单号                                       |
 | order_no     | string | true | 商户订单号                                       |
 | status       | int    | true | 订单状态 2.代付成功, 3.代付失败, 7.驳回 9.冲正 10:处理中 |
-| create_time  | int    | true | 创建时间                                        |
+| create_time <span style="color:red;">为0也参与签名</span>  | int    | true | 创建时间                                        |
 | sign         | string | true | 签名结果,签名方法在文档顶部                              |
 
 - 代付-下单响应示例
@@ -346,18 +345,18 @@
 
 | 名称         | 类型   | 必填  | 描述                            |
 |------------|------|-----|-------------------------------|
-| trade_no     | int    | true  | 商户号                           |
+| trade_no <span style="color:red;">为0也参与签名</span>     | int    | true  | 商户号                           |
 | order_no     | string | true  | 商户订单号                         |
 | dis_order_no | string | true  | 平台订单号                         |
 | order_price        | int    | true  | 订单金额,单位:提因（Tiyin）                      |
 | fee          | int    | false | 订单手续费 ,单位:提因（Tiyin）                    |
-| <span style="color:red;">real_price</span>   | int    | false | <span style="color:red;">真实代付出款金额，单位：提因（Tiyin）</span>。可联系工作人员开启 `disburse_real_price=1`。开启后，未成功时返回并签入 `real_price=0`。未开启时省略该字段。 |
+| <span style="color:red;">real_price</span> <span style="color:red;">为0也参与签名</span>   | int    | false | <span style="color:red;">真实代付出款金额，单位：提因（Tiyin）</span>。可联系工作人员开启 `disburse_real_price=1`。开启后，未成功时返回并签入 `real_price=0`。未开启时省略该字段。 |
 | status       | int    | true  | 订单状态, <span style="color:red;">2.代付成功</span>, 3.代付失败, 7.驳回 9.冲正 |
 | pay_info  | string    | false | 付款信息                          |
 | remark       | string | false | 失败原因                          |
-| create_time  | int    | true  | 创建时间                          |
+| create_time <span style="color:red;">为0也参与签名</span>  | int    | true  | 创建时间                          |
 | sign         | string | true  | 签名结果,签名方法在文档顶部                |
-| nti_time     | int    | true | 发起通知时间                        |
+| nti_time <span style="color:red;">为0也参与签名</span>     | int    | true | 发起通知时间                        |
 
 - 代付回调请求示例
 
@@ -411,15 +410,15 @@
 |------------|------|-----|-------------------------------------------------------------------------------------------------------------------------------------------------|
 | code         | int    | true  | 200:查询成功 其他:失败                                                                                                                                  |
 | msg          | string | true  | 查询失败原因                                                                                                                                          |
-| trade_no     | int    | true  | 商户号                                                                                                                                             |
+| trade_no <span style="color:red;">为0也参与签名</span>     | int    | true  | 商户号                                                                                                                                             |
 | <span style="color:red;">real_price</span>   | int    | true  | <span style="color:red;">真实付款金额 ,单位:提因（Tiyin）</span>                                                                                                                                     |
 | status       | int    | true  | 订单状态, 1.未支付, <span style="color:red;">2.成功</span>, 3.失败 , 7.驳回 9.冲正  10:处理中                                                                                                     |
-| success_time | int    | true  | 成功时间戳。订单未成功或缺少完成时间时返回 `0`，该值参与签名。 |
+| success_time <span style="color:red;">为0也参与签名</span> | int    | true  | 成功时间戳。订单未成功或缺少完成时间时返回 `0`，该值参与签名。 |
 | order_no     | string | true  | 商户订单号                                                                                                                                           |
 | dis_order_no | string | true  | 平台订单号                                                                                                                                           |
 | remark       | string | true  | 代付失败原因                                                                                                                                          |
 | fee          | int    | false | 订单手续费 ,单位:提因（Tiyin）                                                                                                                                      |
-| create_time  | int    | true  | 创建时间                                                                                                                                            |
+| create_time <span style="color:red;">为0也参与签名</span>  | int    | true  | 创建时间                                                                                                                                            |
 | payer        | string | false | JSON 字符串,付款人信息{"account_name":"姓名","account_type":"账号类型:BANK","account_no":"账号","bank_code":"UZSBANK"} |
 | pay_info  | string    | false | 付款信息 json字符串 例如：收、付款原生信息、卡号、名字、银行等  25-10-28 |
 | sign         | string | true  | 签名结果,签名方法在文档顶部                                                                                                                                  |

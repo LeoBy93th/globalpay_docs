@@ -25,13 +25,12 @@
 
 | API context | Field | How to sign or verify zero |
 | --- | --- | --- |
-| Pay-in and payout order requests | `pay_code` | Include `pay_code=0` when signing if the value is zero or the request omits the field. |
-| Order query response (`QueryOrder`) | `success_time` | Include the field when verifying if its value is `0`. |
-| Payout callbacks, including retries and resends | `real_price` | Include the field when verifying if its value is `0`. Skip it if the callback omits it. |
-| Pay-in and payout order responses | `create_time` | Include the field when verifying if its value is `0`. |
-| Order query response (`QueryOrder`) | `trade_no`, `create_time` | Include each field whose value is `0` when verifying. |
-| Pay-in and payout callbacks | `trade_no`, `nti_time`, `create_time` | Include each field whose value is `0` when verifying. |
-| Pay-in callbacks | `real_price` | Include the field when verifying if its value is `0`. |
+| Pay-in and payout order requests | `pay_code` | <span style="color:red;">Signed even when zero</span>. If omitted, include `pay_code=0` when signing. |
+| Order query response (`QueryOrder`) | `success_time`, `trade_no`, `create_time` | <span style="color:red;">Signed even when zero</span>. |
+| Payout callbacks, including retries and resends | `real_price` | <span style="color:red;">Signed even when zero</span>. Skip this field if the callback omits it. |
+| Pay-in and payout order responses | `create_time` | <span style="color:red;">Signed even when zero</span>. |
+| Pay-in and payout callbacks | `trade_no`, `nti_time`, `create_time` | <span style="color:red;">Signed even when zero</span>. |
+| Pay-in callbacks | `real_price` | <span style="color:red;">Signed even when zero</span>. |
 
 ---
 
@@ -68,7 +67,7 @@ Order URL: `https://{api_domain}/api/v1/payApi/CreatePayInOrder`
 | -------------- | ------ |----------| --------------------------------------------------------------------------------- |
 | trade_no       | int    | true     | Merchant number                                                                   |
 | app_id         | int    | true     | Merchant appId                                                                    |
-| pay_code       | int    | true     | Product code, obtain from our operations team. If omitted or zero, include `pay_code=0` when signing. |
+| pay_code <span style="color:red;">Signed even when zero</span>       | int    | true     | Product code, obtain from our operations team. If omitted or zero, include `pay_code=0` when signing. |
 | pay_method     | string | true     | Payment method, refer to the payment method dictionary                            |
 | price          | int    | true     | Order amount, unit: centavos, integer. 1 peso = 100 centavos                      |
 | order_no       | string | true     | Merchant order number                                                             |
@@ -110,7 +109,7 @@ Order URL: `https://{api_domain}/api/v1/payApi/CreatePayInOrder`
 | qr_code      | string | false    | PIX QR code string                                                                                |
 | order_no     | string | true     | Merchant order number                                                                             |
 | dis_order_no | string | true     | Platform order number                                                                             |
-| create_time  | int    | true     | Create time                                                                                       |
+| create_time <span style="color:red;">Signed even when zero</span>  | int    | true     | Create time                                                                                       |
 | pay_info     | string | false    | Payment info JSON string, e.g. {"pay_raw":"Native payment info, merchant can convert to QR code"} |
 | sign         | string | true     | Signature result, signature method described at the top of the document                           |
 
@@ -151,16 +150,16 @@ Callback IP: `call_back_server_ip`, please add our IP into the callback whitelis
 
 | Name         | Type   | Required | Description                                                                                                                                                                                                                                                                                                                                               |
 | ------------ | ------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| trade_no     | int    | true     | Merchant number                                                                                                                                                                                                                                                                                                                                           |
+| trade_no <span style="color:red;">Signed even when zero</span>     | int    | true     | Merchant number                                                                                                                                                                                                                                                                                                                                           |
 | status       | int    | true     | Order status: <span style="color:red;">2 = success</span>, 3 = failure                                                                                                                                                                                                                                                                                                                    |
 | order_no     | string | true     | Merchant order number                                                                                                                                                                                                                                                                                                                                     |
 | dis_order_no | string | true     | Platform order number                                                                                                                                                                                                                                                                                                                                     |
 | order_price  | int    | true     | Order amount, unit: centavos                                                                                                                                                                                                                                                                                                                              |
-| <span style="color:red;">real_price</span>   | int    | true     | <span style="color:red;">Actual payment amount paid by user, unit: centavos</span>                                                                                                                                                                                                                                                                                                        |
-| nti_time     | int    | false    | Notification initiation time                                                                                                                                                                                                                                                                                                                              |
+| <span style="color:red;">real_price</span> <span style="color:red;">Signed even when zero</span>   | int    | true     | <span style="color:red;">Actual payment amount paid by user, unit: centavos</span>                                                                                                                                                                                                                                                                                                        |
+| nti_time <span style="color:red;">Signed even when zero</span>     | int    | false    | Notification initiation time                                                                                                                                                                                                                                                                                                                              |
 | payer        | string | false    | JSON string of payer information {"name":"Name","account":"Account","bank":"User bank code","utr2":"Bank transaction number","email":"Email","phone":"Phone number","identify_type":"ID type","identify_num":"CPF,CNPJ"}. In addition to the example fields, this parameter will integrate payer-related fields from the attach provided by the merchant. |
 | pay_info     | string | false    | Payment info JSON string, e.g. collection/payment raw info, card number, name, bank, etc.                                                                                                                                                                                                                                                                 |
-| create_time  | int    | true     | Create time                                                                                                                                                                                                                                                                                                                                               |
+| create_time <span style="color:red;">Signed even when zero</span>  | int    | true     | Create time                                                                                                                                                                                                                                                                                                                                               |
 | sign         | string | true     | Signature result, signature method described at the top of the document                                                                                                                                                                                                                                                                                   |
 
 ### Pay-in Callback Request Example
@@ -200,7 +199,7 @@ Order URL: `https://{api_domain}/api/v1/payApi/CreatePayOutOrder`
 | trade_no       | int    | true     | Merchant number                                                                       |
 | order_no       | string | true     | Merchant order number                                                                 |
 | app_id         | int    | true     | Merchant appId                                                                        |
-| pay_code       | int    | true     | Product code, obtain from our operations team. If omitted or zero, include `pay_code=0` when signing. |
+| pay_code <span style="color:red;">Signed even when zero</span>       | int    | true     | Product code, obtain from our operations team. If omitted or zero, include `pay_code=0` when signing. |
 | price          | int    | true     | Order amount, unit: centavos, integer. 1 peso = 100 centavos                          |
 | account_no     | string | true     | Beneficiary account number                                                            |
 | account_type   | string | true     | Account type: BANK                                                                    |
@@ -241,7 +240,7 @@ Order URL: `https://{api_domain}/api/v1/payApi/CreatePayOutOrder`
 | dis_order_no | string | true     | Platform order number                                                               |
 | order_no     | string | true     | Merchant order number                                                               |
 | status       | int    | true     | Order status: 2 = success, 3 = failure, 7 = rejected, 9 = reversed, 10 = processing |
-| create_time  | int    | true     | Create time                                                                         |
+| create_time <span style="color:red;">Signed even when zero</span>  | int    | true     | Create time                                                                         |
 | sign         | string | true     | Signature result, signature method described at the top of the document             |
 
 ### Pay-out Order Response Example
@@ -343,18 +342,18 @@ Callback IP: `call_back_server_ip`, please add our IP into the callback whitelis
 
 | Name         | Type   | Required | Description                                                             |
 | ------------ | ------ | -------- | ----------------------------------------------------------------------- |
-| trade_no     | int    | true     | Merchant number                                                         |
+| trade_no <span style="color:red;">Signed even when zero</span>     | int    | true     | Merchant number                                                         |
 | order_no     | string | true     | Merchant order number                                                   |
 | dis_order_no | string | true     | Platform order number                                                   |
 | order_price  | int    | true     | Order amount, unit: centavos                                            |
 | fee          | int    | false    | Transaction fee, unit: centavos                                         |
-| <span style="color:red;">real_price</span>   | int    | false | <span style="color:red;">Actual payout amount</span>. Contact support to enable `disburse_real_price=1`. When enabled, the callback sends and signs `real_price=0` if the payout has not succeeded. When disabled, the callback omits the field. |
+| <span style="color:red;">real_price</span> <span style="color:red;">Signed even when zero</span>   | int    | false | <span style="color:red;">Actual payout amount</span>. Contact support to enable `disburse_real_price=1`. When enabled, the callback sends and signs `real_price=0` if the payout has not succeeded. When disabled, the callback omits the field. |
 | status       | int    | true     | Order status: <span style="color:red;">2 = success</span>, 3 = failure, 7 = rejected, 9 = reversed      |
 | pay_info     | string | false    | Payment info                                                            |
 | remark       | string | false    | Failure reason                                                          |
-| create_time  | int    | true     | Create time                                                             |
+| create_time <span style="color:red;">Signed even when zero</span>  | int    | true     | Create time                                                             |
 | sign         | string | true     | Signature result, signature method described at the top of the document |
-| nti_time     | int    | true     | Notification initiation time                                            |
+| nti_time <span style="color:red;">Signed even when zero</span>     | int    | true     | Notification initiation time                                            |
 
 ### Pay-out Callback Request Example
 
@@ -412,15 +411,15 @@ Query URL: `https://{api_domain}/api/v1/payApi/QueryOrder`
 | ------------ | ------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | code         | int    | true     | 200: query success, others: failure                                                                                                                                            |
 | msg          | string | true     | Query failure reason                                                                                                                                                           |
-| trade_no     | int    | true     | Merchant number                                                                                                                                                                |
+| trade_no <span style="color:red;">Signed even when zero</span>     | int    | true     | Merchant number                                                                                                                                                                |
 | <span style="color:red;">real_price</span>   | int    | true     | <span style="color:red;">Actual payment amount, unit: centavos</span>                                                                                                                                          |
 | status       | int    | true     | Order status: 1 = unpaid, <span style="color:red;">2 = success</span>, 3 = failure, 7 = rejected, 9 = reversed, 10 = processing                                                                                |
-| success_time | int    | true     | Success timestamp. If the order has not succeeded or has no recorded completion time, the signed value is `0`. |
+| success_time <span style="color:red;">Signed even when zero</span> | int    | true     | Success timestamp. If the order has not succeeded or has no recorded completion time, the signed value is `0`. |
 | order_no     | string | true     | Merchant order number                                                                                                                                                          |
 | dis_order_no | string | true     | Platform order number                                                                                                                                                          |
 | remark       | string | true     | Pay-out failure reason                                                                                                                                                         |
 | fee          | int    | false    | Transaction fee, unit: centavos                                                                                                                                                |
-| create_time  | int    | true     | Create time                                                                                                                                                                    |
+| create_time <span style="color:red;">Signed even when zero</span>  | int    | true     | Create time                                                                                                                                                                    |
 | payer        | string | false    | JSON string, payer info {"account_name":"Name","account_type":"Account type: BANK","account_no":"Account","bank_code":"Bank code"} |
 | pay_info     | string | false    | Payment info JSON string, e.g. collection/payment raw info, card number, name, bank, etc. 25-10-28                                                                             |
 | sign         | string | true     | Signature result, signature method described at the top of the document                                                                                                        |
