@@ -76,7 +76,8 @@ Order URL: `https://{api_domain}/api/v1/payApi/CreatePayInOrder`
 | Name      | Type   | Required | Description |
 | --------- | ------ | -------- | ----------- |
 | bank_code | string | false    | Bank code, required for bank card payments |
-| name      | string | false    | Payer name, required for bank card payments |
+| name      | string | false    | Payer name in `Firstname Lastname` format. Required for bank card payments. |
+| phone     | string | false    | Phone number must be exactly 11 digits and start with `01`. |
 
 - Pay-in Order Request Example
 
@@ -195,7 +196,7 @@ Order URL: `https://{api_domain}/api/v1/payApi/CreatePayOutOrder`
 | pay_code <span style="color:red;">Signed even when zero</span>       | int    | true     | Product code, please contact our operations team. If omitted or zero, include `pay_code=0` when signing. |
 | price          | int    | true     | Order amount, unit: Sen, integer. `1 RM = 100 Sen` |
 | account_no     | string | true     | Recipient account number |
-| account_name   | string | true     | Recipient name |
+| account_name   | string | true     | Recipient name in `Firstname Lastname` format |
 | bank_code      | string | true     | Bank code |
 | pay_notice_url | string | false    | Pay-out success callback URL |
 | attach         | string | false    | Additional parameters in JSON string format |
@@ -207,7 +208,7 @@ Order URL: `https://{api_domain}/api/v1/payApi/CreatePayOutOrder`
 
 | Name  | Type   | Required | Description |
 | ----- | ------ | -------- | ----------- |
-| phone | string | false    | Phone number |
+| phone | string | false    | Phone number must be exactly 11 digits and start with `01`. |
 
 - Pay-out Request Example
 

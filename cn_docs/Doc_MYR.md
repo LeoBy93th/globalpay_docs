@@ -76,7 +76,8 @@
 | 名称      | 类型   | 必填  | 描述                       |
 | --------- | ------ | ----- | -------------------------- |
 | bank_code | string | false | 银行编码,银行卡支付必填    |
-| name      | string | false | 付款人名字, 银行卡支付必填 |
+| name      | string | false | 付款人名字, 银行卡支付必填（Firstname Lastname） |
+| phone      | string | false | 电话号码，01开头11位数 |
 
 - 代收-下单请求示例
 
@@ -195,7 +196,7 @@
 | pay_code <span style="color:red;">为0也参与签名</span>       | int    | true  | 产品编码,联系我方运营获取。省略或传 0 时，签名须包含 `pay_code=0`。 |
 | price          | int    | true  | 下单金额，单位：仙（Sen），整型。1 令吉（RM）= 100 仙 |
 | account_no     | string | true  | 收款账号                                        |
-| account_name   | string | true  | 姓名                                            |
+| account_name   | string | true  | 姓名 （Firstname Lastname）                                           |
 | bank_code      | string | true  | 银行编码                                        |
 | pay_notice_url | string | false | 代付成功通知 url                                |
 | attach         | string | false | 附加参数 json字符串                             |
@@ -207,7 +208,7 @@
 
 | 名称    | 类型     | 必填    | 描述   |
 |-------|--------|-------|------|
-| phone | string | false | 电话号码 |
+| phone | string | false | 电话号码，01开头11位数 |
 
 - 代付-请求参数示例
 
