@@ -70,13 +70,14 @@
 
 
 -  代收-attach 附加参数字段说明
-| 名称            | 类型     | 必填    | 描述                       |
-|---------------|--------|-------|--------------------------|
-| name          | string | true  | 付款人姓名                    |
-| phone         | string    | true  | 手机号  03开头的十一位数或者3开头的10位数 |
-| email         | string    | false | 邮箱                       |
-| identify_type | string | false | CNIC                     |
-| identify_num  | string | false | 识别号码                     |
+
+| 名称          | 类型   | 必填  | 描述                                      |
+|---------------|--------|-------|-------------------------------------------|
+| name          | string | true  | 付款人姓名                                |
+| phone         | string | true  | 手机号  03开头的十一位数或者3开头的10位数 |
+| email         | string | false | 邮箱                                      |
+| identify_type | string | false | CNIC                                      |
+| identify_num  | string | false | 识别号码                                  |
 
 
 
@@ -207,10 +208,18 @@
 | account_type   | string | true  | 账号类型:BANK,JAZZCASH,EASYPAISA,WALLET |
 | bank_code      | string | true  | 银行编码在末尾             |
 | pay_notice_url | string | false | 代付成功通知 url          |
-| attach         | string | false | 附加参数                |
+| attach         | string | true | 附加参数                |
 | user_ip        | string | false  | 收款用户 IP             |
 | sign           | string | true  | 签名结果,签名方法在文档顶部      |
 |timestamp|string|false| 下单时间戳 10位时间戳单位S     |
+
+
+-  代付-attach 附加参数字段说明
+  
+   | 名称  | 类型   | 必填  | 描述                                      |
+   |-------|--------|-------|-------------------------------------------|
+   | phone | string | true  | 手机号  03开头的十一位数或者3开头的10位数 |
+   | email | string | false | 邮箱                                      |
 
 ###请求参数示例
 
