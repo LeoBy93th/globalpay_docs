@@ -8,7 +8,7 @@
 
 # 2、Md5 签名算法
 
-> 1、排除 `sign` 字段以及值为 `null` 或空字符串 `""` 的参数，其余参数按字段名升序排列。下表中的数值 `0` 按 `字段名=0` 拼入待签名串。
+> 1、排除 `sign` 字段以及值为 `null` 或空字符串 `""` 的参数。查单响应（`QueryOrder`）中的 `otherOrder` 仅在数组非空时以紧凑 JSON 格式参与签名（见第 8.2 节）。其余参数按字段名升序排列。下表中的数值 `0` 按 `字段名=0` 拼入待签名串。
 > 
 > 2、按照 key1=value1&key2=value2 进行组合
 > 
@@ -458,6 +458,7 @@
 | success_time <span style="color:red;">为0也参与签名</span> | int    | true  | 成功时间戳。订单未成功或缺少完成时间时返回 `0`，该值参与签名。 |
 | order_no     | string | true  | 商户订单号                                                                                                                                             |
 | dis_order_no | string | true  | 平台订单号                                                                                                                                             |
+| otherOrder   | []string | true  | 代收重复支付产生的其他平台订单号，不含金额、状态或流水号。**仅非空数组参与签名**。 |
 | remark       | string | true  | 代付失败原因                                                                                                                                            |
 | fee          | int    | false | 订单手续费 ,单位:分                                                                                                                                       |
 | create_time <span style="color:red;">为0也参与签名</span>  | int    | true  | 创建时间                                                                                                                                              |
@@ -489,6 +490,7 @@
   "success_time": 1693057443,
   "order_no": "47210116924681604173",
   "dis_order_no": "lufei169246816001692",
+  "otherOrder": [],
   "remark": "",
   "fee": 10,
   "create_time": 1695317066,
@@ -496,6 +498,27 @@
   "sign": "db3406277185f9660b3b928d6adc7bc4"
 }
 ```
+
+**代收重复支付（`otherOrder`）**
+
+- 目前仅墨西哥支持代收重复扫码付款回调。`otherOrder` 仅在 `QueryOrder` 响应中返回，代收异步回调不包含该字段。
+- 按商户订单号 `order_no` 查单且未传 `dis_order_no` 时，平台会查询关联订单。没有重复支付时，`otherOrder` 通常为 `[]`，部分缓存场景下可能为 `null`。
+- 传入平台订单号 `dis_order_no` 时，平台不查询关联订单，`otherOrder` 为 `[]`。
+
+例如，用户为商户订单 `MER001` 付款三次。按 `order_no` 查单时，`dis_order_no` 为 `PAY001`，`otherOrder` 列出其余两个平台订单号。
+
+```json
+{
+  "order_no": "MER001",
+  "dis_order_no": "PAY001",
+  "otherOrder": ["PAY002", "PAY003"]
+}
+```
+
+**`otherOrder` 验签规则**
+
+- 值为 `[]` 或 `null` 时，跳过整个字段。
+- 数组非空时，按响应中的元素顺序序列化为紧凑 JSON，逗号后不加空格。上例中，将 `otherOrder=["PAY002","PAY003"]` 作为一个参数，与其他参数一起按字段名升序排列。
 
 # 9、代付余额查询接口
 

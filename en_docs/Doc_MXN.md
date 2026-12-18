@@ -8,7 +8,7 @@
 
 # 2. Md5 Signature Algorithm
 
-> 1. Exclude the `sign` field and parameters whose value is `null` or the empty string `""`. Sort the remaining parameters by name in ascending order. For the fields listed below, include numeric zero as `field=0` in the signing string.
+> 1. Exclude the `sign` field and parameters whose value is `null` or the empty string `""`. For `QueryOrder` responses, include `otherOrder` as compact JSON only when the array is nonempty (see section 8.2). Sort the remaining parameters by name in ascending order. For the fields listed below, include numeric zero as `field=0` in the signing string.
 > 
 > 2. Combine them in the format key1=value1&key2=value2.
 > 
@@ -460,6 +460,7 @@ Query address: https://{api_domain}/api/v1/payApi/QueryOrder
 | success_time <span style="color:red;">Signed even when zero</span> | int  | true   | Success timestamp. If the order has not succeeded or has no recorded completion time, the signed value is `0`. |
 | order_no   | string | true   | Merchant order number.                                                                                            |
 | dis_order_no | string | true   | Platform order number.                                                                                            |
+| otherOrder   | []string | true  | Other platform order numbers for repeat payments on the same pay-in order. The array excludes amounts, statuses, and transaction references. **Signed only when nonempty.** |
 | remark    | string | true   | Reason for pay-out failure.                                                                                         |
 | fee     | int  | false  | Order fee, unit: Centavo.                                                                                           |
 | create_time <span style="color:red;">Signed even when zero</span> | int  | true   | Creation time.                                                                                                |
@@ -491,6 +492,7 @@ Success:
  "success_time": 1693057443,
  "order_no": "47210116924681604173",
  "dis_order_no": "lufei169246816001692",
+ "otherOrder": [],
  "remark": "",
  "fee": 10,
  "create_time": 1695317066,
@@ -498,6 +500,27 @@ Success:
  "sign": "db3406277185f9660b3b928d6adc7bc4"
 }
 ```
+
+**Multiple payments for one pay-in order (`otherOrder`)**
+
+- Callbacks for repeat payments using the same QR code are currently available only in Mexico. Only `QueryOrder` returns `otherOrder`. Asynchronous pay-in callbacks omit this field.
+- To look up related orders, query by merchant order number (`order_no`) and omit `dis_order_no`. If there are no duplicate payments, `otherOrder` is usually `[]` but may be `null` in cached responses.
+- If you supply a platform order number (`dis_order_no`), the platform skips the lookup for related orders and returns `[]` in `otherOrder`.
+
+For example, a customer pays for order `MER001` three times. A query by `order_no` returns `PAY001` in `dis_order_no` and the remaining two platform order numbers in `otherOrder`.
+
+```json
+{
+  "order_no": "MER001",
+  "dis_order_no": "PAY001",
+  "otherOrder": ["PAY002", "PAY003"]
+}
+```
+
+**Verifying signatures with `otherOrder`**
+
+- Omit the entire field if its value is `[]` or `null`.
+- For a nonempty array, preserve the order of the elements and serialize the array as compact JSON without spaces after commas. In this example, include `otherOrder=["PAY002","PAY003"]` as a single parameter and sort it with the other parameters by field name in ascending order.
 
 # 9. Pay-out Balance Query Interface
 
