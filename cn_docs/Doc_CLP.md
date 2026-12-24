@@ -590,23 +590,6 @@
 | bank_code | Santander_CLP | Santander |
 | bank_code | Scotiabank_CLP | Scotiabank |
 | bank_code | Tenpo | Tenpo |
-| bank_code | 100%Banco | 100% Banco |
-| bank_code | Bancamiga | Bancamiga |
-| bank_code | Activo | Banco Activo |
-| bank_code | Bicentenario | Banco Bicentenario |
-| bank_code | Caroní | Banco Caroní |
-| bank_code | Venezuela | Banco de Venezuela |
-| bank_code | del_Caribe | Banco del Caribe |
-| bank_code | del_Tesoro | Banco del Tesoro |
-| bank_code | Exterior | Banco Exterior |
-| bank_code | Fondo_Común | Banco Fondo Común |
-| bank_code | Mercantil | Banco Mercantil |
-| bank_code | Nacional_de_Crédito | Banco Nacional de Crédito |
-| bank_code | Plaza | Banco Plaza |
-| bank_code | Provincial | Banco Provincial |
-| bank_code | Venezolano_de_Crédito | Banco Venezolano de Crédito |
-| bank_code | Banesco | Banesco |
-| bank_code | Banplus | Banplus |
 | bank_code | CLP_BANK | CLP_BANK |
 
 # 13、文档更新时间
