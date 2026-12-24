@@ -256,7 +256,7 @@
 | msg          | string | true | 失败原因                                             |
 | dis_order_no | string | true | 平台订单号                                           |
 | order_no     | string | true | 商户订单号                                           |
-| status       | int    | true | 订单状态 2.代付成功, 3.代付失败, 7.驳回 8.冲正 ,其他:代付中 |
+| status       | int    | true | 订单状态 2.代付成功, 3.代付失败, 7.驳回 9.冲正 ,其他:代付中 |
 | create_time <span style="color:red;">为0也参与签名</span>  | int    | true | 创建时间                                             |
 | sign         | string | true | 签名结果,签名方法在文档顶部                          |
 
